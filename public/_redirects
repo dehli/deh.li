@@ -20,6 +20,11 @@ https://dehli.netlify.com/*  https://deh.li/:splat 301!
 /contact/*  /  301
 /tags      /blog/  301
 
+# Netlify's Pretty URLs used to send people to these
+/2013/12/18/luna-racing          /2013/12/18/Luna-Racing.html              301
+/2014/05/04/mysecretary          /2014/05/04/MySecretary.html              301
+/2015/08/08/alpha-stars-program  /2015/08/08/Alpha-Stars-Program.html      301
+
 # Addresses the site used before 2017
 /2014/03/28/Flappy-Bird/*                /2014/03/20/flappy-bird.html              301
 /2014/03/28/Flappy-Bird.html             /2014/03/20/flappy-bird.html              301

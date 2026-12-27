@@ -29,3 +29,7 @@
 /2014/07/18/Luna-Racing.html
 /2015/05/08/Alpha-Stars-Program.html
 /2015/05/08/Alpha-Stars-Program/
+/2013/12/18/luna-racing
+/2014/05/04/mysecretary
+/2015/08/08/alpha-stars-program
+/2022/11/05/org-roam

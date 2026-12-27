@@ -6,6 +6,9 @@
   NODE_VERSION = "24"
   ASTRO_TELEMETRY_DISABLED = "1"
 
+[build.processing.html]
+  pretty_urls = false
+
 [[headers]]
   for = "/_astro/*"
   [headers.values]
