@@ -1,3 +1,8 @@
 allowBuilds:
   esbuild: true
   sharp: true
+# Security fixes that Astro's svgo doesn't ask for yet. Remove once `pnpm why css-select` shows 7 without this.
+overrides:
+  css-select: ^7.0.0
+  css-what: ^8.1.0
+  domutils: ^4.1.2
