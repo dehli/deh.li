@@ -1,0 +1,13 @@
+---
+import Tag from '../../layouts/Tag.astro';
+import PostList from '../../components/PostList.astro';
+import SignUp from '../../components/SignUp.astro';
+import { allPosts } from '../../lib/posts';
+
+const posts = await allPosts();
+---
+<Tag title="Writing by C.P. Dehli" description="Every post on deh.li, newest first." path="/blog/" image="/og/home.png" imageAlt="A blue name tag: Hello my name is C.P. Dehli">
+  <h1 class="written">Writing</h1>
+  <PostList posts={posts} heading="h2" />
+  <SignUp />
+</Tag>

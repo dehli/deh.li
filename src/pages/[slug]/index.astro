@@ -1,0 +1,11 @@
+---
+import Article from '../../components/Article.astro';
+import { allPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await allPosts())
+    .filter((post) => post.path.endsWith('/'))
+    .map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+---
+<Article post={Astro.props.post} />

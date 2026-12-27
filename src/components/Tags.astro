@@ -1,0 +1,10 @@
+---
+import { tag } from '../tags';
+interface Props { ids: string[]; counts?: Record<string, number>; class?: string }
+const { ids, counts, class: extra } = Astro.props;
+---
+<ul class:list={['tags', extra]}>
+  {ids.map((id) => (
+    <li><a class="tag" href={`/tags/${id}/`} style={`--sticker: ${tag(id).color}`}>{tag(id).name}{counts && <small aria-label={`, ${counts[id]} ${counts[id] === 1 ? 'post' : 'posts'}`}>{counts[id]}</small>}</a></li>
+  ))}
+</ul>

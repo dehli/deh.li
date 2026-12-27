@@ -1,0 +1,7 @@
+---
+// Tables get their own sideways scroll, so a wide one doesn't push the page past the screen.
+const html = (await Astro.slots.render('default'))
+  .replace(/<table>/g, '<div class="scroll" role="region" aria-label="Table" tabindex="0"><table>')
+  .replace(/<\/table>/g, '</table></div>');
+---
+<div class="prose" set:html={html} />

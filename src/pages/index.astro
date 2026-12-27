@@ -1,0 +1,24 @@
+---
+import Tag from '../layouts/Tag.astro';
+import PostList from '../components/PostList.astro';
+import SignUp from '../components/SignUp.astro';
+import Tags from '../components/Tags.astro';
+import { allPosts, usedTags } from '../lib/posts';
+import { site } from '../site';
+
+const posts = (await allPosts()).slice(0, 6);
+const used = await usedTags();
+---
+<Tag title="C.P. Dehli" description={site.tagline} path="/" image="/og/home.png" imageAlt="A blue name tag: Hello my name is C.P. Dehli" bodyClass="home" home>
+  <p class="hello" slot="hello" aria-hidden="true"><span class="big">Hello</span><span class="small">my name is</span></p>
+  <h1 class="name"><span>C.P. Dehli</span></h1>
+
+  <h2 class="section-title">Latest posts</h2>
+  <PostList posts={posts} />
+  <p class="more"><a href="/blog/">All posts</a></p>
+
+  <h2 class="section-title">What I write about</h2>
+  <Tags class="large" ids={used.map(({ id }) => id)} counts={Object.fromEntries(used.map(({ id, count }) => [id, count]))} />
+
+  <SignUp />
+</Tag>

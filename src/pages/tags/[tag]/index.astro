@@ -1,0 +1,19 @@
+---
+import Tag from '../../../layouts/Tag.astro';
+import PostList from '../../../components/PostList.astro';
+import { allPosts, usedTags } from '../../../lib/posts';
+import { tag } from '../../../tags';
+
+export async function getStaticPaths() {
+  return (await usedTags()).map(({ id }) => ({ params: { tag: id }, props: { id } }));
+}
+
+const { id } = Astro.props;
+const { name, color } = tag(id);
+const posts = (await allPosts()).filter((post) => post.tags.includes(id));
+---
+<Tag title={`${name}, posts by C.P. Dehli`} description={`Posts on deh.li about ${name}.`} path={`/tags/${id}/`} color={color} image="/og/home.png" imageAlt="A blue name tag: Hello my name is C.P. Dehli">
+  <h1 class="written">{name}</h1>
+  <PostList posts={posts} heading="h2" />
+  <p class="more"><a href="/blog/">All posts</a></p>
+</Tag>

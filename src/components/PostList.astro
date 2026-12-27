@@ -1,0 +1,18 @@
+---
+import Tags from './Tags.astro';
+import { isoDate, shortDate, type Post } from '../lib/posts';
+interface Props { posts: Post[]; heading?: 'h2' | 'h3' }
+const { posts, heading: Heading = 'h3' } = Astro.props;
+---
+<ul class="posts">
+  {posts.map((post) => (
+    <li>
+      <p class="when">{post.draft ? 'Draft' : <time datetime={isoDate(post.date)}>{shortDate(post.date)}</time>}</p>
+      <div>
+        <Heading class="title"><a href={post.path}>{post.title}</a></Heading>
+        <p>{post.summary}</p>
+        <Tags ids={post.tags} />
+      </div>
+    </li>
+  ))}
+</ul>

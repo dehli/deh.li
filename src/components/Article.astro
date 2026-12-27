@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import Tag from '../layouts/Tag.astro';
+import Prose from './Prose.astro';
+import SignUp from './SignUp.astro';
+import Tags from './Tags.astro';
+import { tag } from '../tags';
+import { allPosts, isoDate, longDate, minutes, type Post } from '../lib/posts';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { Content } = await render(post.entry);
+const posts = await allPosts();
+const here = posts.findIndex((other) => other.id === post.id);
+const others = [...posts.slice(here + 1), ...posts.slice(0, here)];
+const next = others.find((other) => other.tags.some((id) => post.tags.includes(id))) ?? others[0];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.summary,
+  datePublished: isoDate(post.date),
+  dateModified: isoDate(post.updated ?? post.date),
+  author: { '@type': 'Person', name: 'C.P. Dehli', url: 'https://deh.li/' },
+  mainEntityOfPage: `https://deh.li${post.path}`,
+  image: `https://deh.li/og/${post.id}.png`,
+  keywords: post.tags.map((id) => tag(id).name),
+};
+---
+<Tag
+  title={post.title}
+  description={post.summary}
+  path={post.path}
+  color={post.color}
+  image={`/og/${post.id}.png`}
+  imageAlt={`A name tag: Hello my title is ${post.title}`}
+  type="article"
+  published={post.date}
+  updated={post.updated}
+  noindex={post.draft}
+>
+  <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(jsonLd)} />
+  <p class="hello" slot="hello" aria-hidden="true"><span class="big">Hello</span><span class="small">my title is</span></p>
+  {post.draft && <p class="draft-note">This is a draft. It only shows in the local preview, and it isn’t part of the published site.</p>}
+  <article>
+    <h1 class="written">{post.title}</h1>
+    <p class="standfirst">{post.summary}</p>
+    <p class="byline">
+      {post.draft ? 'Not dated yet' : <time datetime={isoDate(post.date)}>{longDate(post.date)}</time>}, a {minutes(post.entry.body)} minute read
+      {post.updated && <Fragment> (updated <time datetime={isoDate(post.updated)}>{longDate(post.updated)}</time>)</Fragment>}
+    </p>
+    <Tags class="centered" ids={post.tags} />
+    <Prose><Content /></Prose>
+  </article>
+  <SignUp />
+  {next && <p class="section-note" style="margin-top:1.75rem">Read next: <a href={next.path}>{next.title}</a></p>}
+</Tag>

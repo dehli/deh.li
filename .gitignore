@@ -1,3 +1,7 @@
-_site
-.sass-cache
-.jekyll-metadata
+.DS_Store
+.astro
+dist
+dist-drafts
+dist-preview
+node_modules
+.netlify

@@ -1,0 +1,11 @@
+---
+import Tag from '../layouts/Tag.astro';
+import { publishedPosts } from '../lib/posts';
+const recent = (await publishedPosts()).slice(0, 3);
+---
+<Tag title="Page not found" description="There is no page at this address." path="/404.html" image="/og/home.png" imageAlt="A blue name tag: Hello my name is C.P. Dehli" noindex>
+  <h1 class="written">No page by that name</h1>
+  <p class="standfirst">Check the address for a typo, or start from <a href="/blog/">the list of everything I’ve written</a>.</p>
+  <h2 class="section-title">Recent posts</h2>
+  <ul>{recent.map((post) => <li><a href={post.path}>{post.title}</a></li>)}</ul>
+</Tag>

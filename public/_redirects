@@ -1,0 +1,42 @@
+# Redirect paths to external urls
+https://deh.li/wedding       https://www.weddingwire.us/website/gabriela-dehli-and-christian-p-dehli 302!
+
+# Redirect domain aliases to primary domain
+https://cpdehli.com/*        https://deh.li/:splat 301!
+https://dehli.co/*           https://deh.li/:splat 301!
+https://dehli.dev/*          https://deh.li/:splat 301!
+https://dehli.io/*           https://deh.li/:splat 301!
+https://dehli.net/*          https://deh.li/:splat 301!
+https://dehli.netlify.com/*  https://deh.li/:splat 301!
+
+# The old blog was split over three pages
+/blog/2/*  /blog/  301
+/blog/3/*  /blog/  301
+
+/rss.xml   /feed.xml  301
+/rss       /feed.xml  301
+/feed      /feed.xml  301
+/atom.xml  /feed.xml  301
+/contact/*  /  301
+/tags      /blog/  301
+
+# Addresses the site used before 2017
+/2014/03/28/Flappy-Bird/*                /2014/03/20/flappy-bird.html              301
+/2014/03/28/Flappy-Bird.html             /2014/03/20/flappy-bird.html              301
+/2014/05/04/Capstone/*                   /2014/05/04/MySecretary.html              301
+/2014/05/04/Capstone.html                /2014/05/04/MySecretary.html              301
+/2014/07/17/MySecretary/*                /2014/05/04/MySecretary.html              301
+/2014/07/17/MySecretary.html             /2014/05/04/MySecretary.html              301
+/2014/07/16/AppStore/*                   /2014/06/30/offliner.html                 301
+/2014/07/16/AppStore.html                /2014/06/30/offliner.html                 301
+/2014/07/16/Offliner/*                   /2014/06/30/offliner.html                 301
+/2014/07/16/Offliner.html                /2014/06/30/offliner.html                 301
+/2014/07/17/Flippit/*                    /2014/06/03/flippit.html                  301
+/2014/07/17/Flippit.html                 /2014/06/03/flippit.html                  301
+/2014/07/18/Sneeki/*                     /2014/12/31/sneeki.html                   301
+/2014/07/18/Sneeki.html                  /2014/12/31/sneeki.html                   301
+/2014/07/18/Luna-Racing/*                /2013/12/18/Luna-Racing.html              301
+/2014/07/18/Luna-Racing.html             /2013/12/18/Luna-Racing.html              301
+/2015/05/08/Alpha-Stars-Program/*        /2015/08/08/Alpha-Stars-Program.html      301
+/2015/05/08/Alpha-Stars-Program.html     /2015/08/08/Alpha-Stars-Program.html      301
+/2022/11/05/todo-org-roam.html           /2022/11/05/org-roam.html                 301

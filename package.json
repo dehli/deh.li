@@ -1,0 +1,24 @@
+{
+  "name": "deh.li",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "DRAFTS=marked astro dev --port 4380",
+    "build": "astro build && node scripts/check-site.mjs dist",
+    "preview": "DRAFTS=as-published astro build --outDir dist-preview && node scripts/check-site.mjs dist-preview && node scripts/serve.mjs dist-preview",
+    "posts": "node scripts/sync-posts.mjs && pnpm build",
+    "serve": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/libre-franklin": "5.3.1",
+    "@fontsource-variable/shantell-sans": "5.3.1",
+    "@fontsource/libre-franklin": "5.3.1",
+    "@fontsource/shantell-sans": "5.3.1",
+    "@resvg/resvg-js": "2.6.2",
+    "astro": "7.5.3",
+    "satori": "0.67.1",
+    "sharp": "0.35.5"
+  },
+  "engines": { "node": ">=22.23.4" },
+  "packageManager": "pnpm@11.17.0"
+}
